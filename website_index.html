@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPD Desa Cikahuripan - Website Resmi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .active-menu {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        /* Header Background Slideshow */
+        .header-slideshow {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-1 {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23f0f9ff" width="1200" height="400"/><path fill="%23e0f2fe" d="M0,200 Q300,100 600,200 T1200,200 L1200,400 L0,400 Z"/><circle cx="200" cy="150" r="30" fill="%23bfdbfe"/><circle cx="800" cy="120" r="20" fill="%2393c5fd"/><circle cx="1000" cy="180" r="25" fill="%23dbeafe"/></svg>');
+        }
+        
+        .slide-2 {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23ecfdf5" width="1200" height="400"/><path fill="%23d1fae5" d="M0,150 Q400,50 800,150 T1200,150 L1200,400 L0,400 Z"/><rect x="100" y="100" width="40" height="60" fill="%23bbf7d0" rx="5"/><rect x="300" y="80" width="30" height="80" fill="%2386efac" rx="5"/><rect x="900" y="120" width="35" height="50" fill="%23a7f3d0" rx="5"/></svg>');
+        }
+        
+        .slide-3 {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23fef3c7" width="1200" height="400"/><path fill="%23fde68a" d="M0,180 Q200,80 400,180 Q600,280 800,180 Q1000,80 1200,180 L1200,400 L0,400 Z"/><polygon points="150,120 170,160 130,160" fill="%23fbbf24"/><polygon points="650,100 680,150 620,150" fill="%23f59e0b"/><polygon points="950,140 970,180 930,180" fill="%23d97706"/></svg>');
+        }
+        
+        .slide-4 {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23fce7f3" width="1200" height="400"/><path fill="%23fbcfe8" d="M0,220 Q300,120 600,220 T1200,220 L1200,400 L0,400 Z"/><ellipse cx="250" cy="160" rx="40" ry="20" fill="%23f9a8d4"/><ellipse cx="750" cy="140" rx="30" ry="15" fill="%23ec4899"/><ellipse cx="1050" cy="180" rx="35" ry="18" fill="%23be185d"/></svg>');
+        }
+        
+        /* Logo Animations */
+        .logo-spin {
+            animation: spin 8s linear infinite;
+        }
+        
+        .logo-pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .logo-bounce {
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><rect fill="%23f0f9ff" width="1000" height="300"/><path fill="%23e0f2fe" d="M0,100 Q250,50 500,100 T1000,100 L1000,300 L0,300 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        .news-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .news-card:hover {
+            border-left-color: #3b82f6;
+            transform: translateX(5px);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header-slideshow text-white shadow-lg relative">
+        <!-- Background Slides -->
+        <div class="slide slide-1 active"></div>
+        <div class="slide slide-2"></div>
+        <div class="slide slide-3"></div>
+        <div class="slide slide-4"></div>
+        
+        <div class="container mx-auto px-4 py-4 relative z-10">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <!-- Logo BPD with Spin Animation -->
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center logo-spin">
+                        <svg class="w-12 h-12 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                            <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <!-- Logo Kabupaten Bogor with Pulse Animation -->
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center logo-pulse">
+                        <svg class="w-12 h-12 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                    </div>
+                    <div class="logo-bounce">
+                        <h1 class="text-2xl font-bold">BPD Desa Cikahuripan</h1>
+                        <p class="text-blue-100">Kecamatan Klapanunggal, Kabupaten Bogor - Jawa Barat</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm text-blue-100">Website Resmi</p>
+                        <p class="text-lg font-semibold">Badan Permusyawaratan Desa</p>
+                    </div>
+                    <button onclick="showLogin()" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-md transition duration-200">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-1 overflow-x-auto">
+                <button onclick="showSection('beranda')" class="nav-btn px-6 py-4 text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-600 whitespace-nowrap active-menu">
+                    <i class="fas fa-home mr-2"></i>Beranda
+                </button>
+                <button onclick="showSection('profil')" class="nav-btn px-6 py-4 text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-600 whitespace-nowrap">
+                    <i class="fas fa-info-circle mr-2"></i>Profil BPD
+                </button>
+                <button onclick="showSection('anggota')" class="nav-btn px-6 py-4 text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-600 whitespace-nowrap">
+                    <i class="fas fa-users mr-2"></i>Anggota
+                </button>
+                <button onclick="showSection('kegiatan')" class="nav-btn px-6 py-4 text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-600 whitespace-nowrap">
+                    <i class="fas fa-calendar mr-2"></i>Kegiatan
+                </button>
+                <button onclick="showSection('berita')" class="nav-btn px-6 py-4 text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-600 whitespace-nowrap">
+                    <i class="fas fa-newspaper mr-2"></i>Berita
+                </button>
+                <button onclick="showSection('peraturan')" class="nav-btn px-6 py-4 text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-600 whitespace-nowrap">
+                    <i class="fas fa-gavel mr-2"></i>Peraturan Desa
+                </button>
+                <button onclick="showSection('kontak')" class="nav-btn px-6 py-4 text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-600 whitespace-nowrap">
+                    <i class="fas fa-phone mr-2"></i>Kontak
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Beranda Section -->
+        <div id="beranda" class="section">
+            <!-- Hero Section -->
+            <div class="hero-bg rounded-lg p-12 mb-8 text-white text-center">
+                <h2 class="text-4xl font-bold mb-4">Selamat Datang di Website Resmi</h2>
+                <h3 class="text-2xl mb-6">Badan Permusyawaratan Desa Cikahuripan</h3>
+                <p class="text-xl mb-8 max-w-3xl mx-auto">Melayani masyarakat dengan transparansi, akuntabilitas, dan partisipasi dalam pembangunan desa yang berkelanjutan</p>
+                <div class="flex justify-center space-x-4">
+                    <button onclick="showSection('profil')" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition duration-200">
+                        Tentang BPD
+                    </button>
+                    <button onclick="showSection('kegiatan')" class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition duration-200">
+                        Lihat Kegiatan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">9</h3>
+                    <p class="text-gray-600">Anggota BPD</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">24</h3>
+                    <p class="text-gray-600">Kegiatan 2024</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gavel text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">8</h3>
+                    <p class="text-gray-600">Peraturan Desa</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-handshake text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">15</h3>
+                    <p class="text-gray-600">Program Kerja</p>
+                </div>
+            </div>
+
+            <!-- Latest News -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-6 text-gray-800 flex items-center">
+                        <i class="fas fa-newspaper text-blue-600 mr-3"></i>Berita Terbaru
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="news-card p-4 rounded-lg bg-gray-50">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-calendar-check text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Rapat Pleno BPD Januari 2024</h4>
+                                    <p class="text-sm text-gray-600 mb-2">Pembahasan program kerja dan evaluasi kegiatan tahun sebelumnya</p>
+                                    <span class="text-xs text-blue-600">15 Januari 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="news-card p-4 rounded-lg bg-gray-50">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-file-alt text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Penyusunan Perdes APBDes 2024</h4>
+                                    <p class="text-sm text-gray-600 mb-2">Proses penyusunan dan pembahasan Anggaran Pendapatan dan Belanja Desa</p>
+                                    <span class="text-xs text-blue-600">12 Januari 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button onclick="showSection('berita')" class="text-blue-600 hover:text-blue-800 font-semibold">
+                            Lihat Semua Berita <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-6 text-gray-800 flex items-center">
+                        <i class="fas fa-bullhorn text-green-600 mr-3"></i>Pengumuman
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-blue-500 pl-4 py-2">
+                            <h4 class="font-semibold text-gray-800">Musyawarah Desa Februari 2024</h4>
+                            <p class="text-sm text-gray-600 mt-1">Akan dilaksanakan pada tanggal 20 Februari 2024 di Balai Desa</p>
+                            <span class="text-xs text-blue-600">Penting</span>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4 py-2">
+                            <h4 class="font-semibold text-gray-800">Sosialisasi Program Desa</h4>
+                            <p class="text-sm text-gray-600 mt-1">Sosialisasi program pembangunan infrastruktur desa tahun 2024</p>
+                            <span class="text-xs text-green-600">Info</span>
+                        </div>
+                        <div class="border-l-4 border-orange-500 pl-4 py-2">
+                            <h4 class="font-semibold text-gray-800">Pendaftaran Bantuan Sosial</h4>
+                            <p class="text-sm text-gray-600 mt-1">Dibuka pendaftaran untuk program bantuan sosial masyarakat</p>
+                            <span class="text-xs text-orange-600">Terbuka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profil BPD Section -->
+        <div id="profil" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800 text-center">Profil Badan Permusyawaratan Desa</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Tentang BPD</h3>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            Badan Permusyawaratan Desa (BPD) Cikahuripan adalah lembaga yang melaksanakan fungsi pemerintahan yang anggotanya merupakan wakil dari penduduk desa berdasarkan keterwakilan wilayah dan ditetapkan secara demokratis.
+                        </p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            BPD berfungsi menetapkan Peraturan Desa bersama Kepala Desa, menampung dan menyalurkan aspirasi masyarakat desa, serta melakukan pengawasan kinerja Kepala Desa.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Visi & Misi</h3>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Visi:</h4>
+                            <p class="text-gray-700 italic">"Terwujudnya BPD yang demokratis, transparan, dan akuntabel dalam melayani masyarakat desa"</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Misi:</h4>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Meningkatkan partisipasi masyarakat dalam pembangunan desa</li>
+                                <li>• Mengawasi pelaksanaan pemerintahan desa</li>
+                                <li>• Menyalurkan aspirasi masyarakat</li>
+                                <li>• Menetapkan peraturan desa yang pro-rakyat</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-6 bg-blue-50 rounded-lg">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-balance-scale text-white text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Fungsi Legislasi</h4>
+                        <p class="text-sm text-gray-600">Menetapkan Peraturan Desa bersama Kepala Desa</p>
+                    </div>
+                    <div class="text-center p-6 bg-green-50 rounded-lg">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-eye text-white text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Fungsi Pengawasan</h4>
+                        <p class="text-sm text-gray-600">Mengawasi pelaksanaan Peraturan Desa dan APBDesa</p>
+                    </div>
+                    <div class="text-center p-6 bg-purple-50 rounded-lg">
+                        <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-comments text-white text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Fungsi Aspirasi</h4>
+                        <p class="text-sm text-gray-600">Menampung dan menyalurkan aspirasi masyarakat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Anggota Section -->
+        <div id="anggota" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-8 text-gray-800 text-center">Anggota BPD Desa Cikahuripan</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Ketua BPD -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 text-center card-hover">
+                        <div class="w-24 h-24 bg-blue-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">H. Ahmad Suryadi</h3>
+                        <p class="text-blue-600 font-semibold mb-2">Ketua BPD</p>
+                        <p class="text-sm text-gray-600 mb-3">RT 01/RW 01</p>
+                        <div class="text-xs text-gray-500">
+                            <p><i class="fas fa-phone mr-1"></i> 0812-3456-7890</p>
+                        </div>
+                    </div>
+
+                    <!-- Wakil Ketua -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 text-center card-hover">
+                        <div class="w-24 h-24 bg-green-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Hj. Siti Aminah</h3>
+                        <p class="text-green-600 font-semibold mb-2">Wakil Ketua</p>
+                        <p class="text-sm text-gray-600 mb-3">RT 02/RW 01</p>
+                        <div class="text-xs text-gray-500">
+                            <p><i class="fas fa-phone mr-1"></i> 0813-4567-8901</p>
+                        </div>
+                    </div>
+
+                    <!-- Sekretaris -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 text-center card-hover">
+                        <div class="w-24 h-24 bg-purple-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Budi Santoso</h3>
+                        <p class="text-purple-600 font-semibold mb-2">Sekretaris</p>
+                        <p class="text-sm text-gray-600 mb-3">RT 03/RW 02</p>
+                        <div class="text-xs text-gray-500">
+                            <p><i class="fas fa-phone mr-1"></i> 0814-5678-9012</p>
+                        </div>
+                    </div>
+
+                    <!-- Anggota lainnya -->
+                    <div class="bg-gray-50 rounded-lg p-6 text-center card-hover">
+                        <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-gray-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Drs. Agus Wijaya</h3>
+                        <p class="text-gray-600 font-semibold mb-2">Anggota</p>
+                        <p class="text-sm text-gray-600 mb-3">RT 01/RW 02</p>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6 text-center card-hover">
+                        <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-gray-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Ibu Ratna Sari</h3>
+                        <p class="text-gray-600 font-semibold mb-2">Anggota</p>
+                        <p class="text-sm text-gray-600 mb-3">RT 02/RW 02</p>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6 text-center card-hover">
+                        <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-gray-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">H. Mahmud Ali</h3>
+                        <p class="text-gray-600 font-semibold mb-2">Anggota</p>
+                        <p class="text-sm text-gray-600 mb-3">RT 03/RW 01</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kegiatan Section -->
+        <div id="kegiatan" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-8 text-gray-800">Kegiatan BPD</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Kegiatan Terbaru</h3>
+                        <div class="space-y-4">
+                            <div class="border rounded-lg p-4 hover:shadow-md transition duration-200">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-users text-blue-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Rapat Pleno BPD</h4>
+                                        <p class="text-sm text-gray-600 mb-2">Pembahasan program kerja dan evaluasi kegiatan tahun 2023</p>
+                                        <div class="flex items-center text-xs text-gray-500">
+                                            <i class="fas fa-calendar mr-1"></i>15 Januari 2024
+                                            <i class="fas fa-clock ml-3 mr-1"></i>09:00 WIB
+                                            <i class="fas fa-map-marker-alt ml-3 mr-1"></i>Balai Desa
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border rounded-lg p-4 hover:shadow-md transition duration-200">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-handshake text-green-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Musyawarah Desa</h4>
+                                        <p class="text-sm text-gray-600 mb-2">Pembahasan APBDes 2024 dan program pembangunan desa</p>
+                                        <div class="flex items-center text-xs text-gray-500">
+                                            <i class="fas fa-calendar mr-1"></i>10 Januari 2024
+                                            <i class="fas fa-clock ml-3 mr-1"></i>10:00 WIB
+                                            <i class="fas fa-map-marker-alt ml-3 mr-1"></i>Balai Desa
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border rounded-lg p-4 hover:shadow-md transition duration-200">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-bullhorn text-purple-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Sosialisasi Perdes</h4>
+                                        <p class="text-sm text-gray-600 mb-2">Sosialisasi Peraturan Desa tentang Pengelolaan Sampah</p>
+                                        <div class="flex items-center text-xs text-gray-500">
+                                            <i class="fas fa-calendar mr-1"></i>8 Januari 2024
+                                            <i class="fas fa-clock ml-3 mr-1"></i>14:00 WIB
+                                            <i class="fas fa-map-marker-alt ml-3 mr-1"></i>Balai RW 01
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-green-600">Program Kerja 2024</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                                <div class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-check text-white text-sm"></i>
+                                </div>
+                                <span class="text-gray-800">Penyusunan Perdes APBDes 2024</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-clock text-white text-sm"></i>
+                                </div>
+                                <span class="text-gray-800">Pengawasan Program Pembangunan</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                                <div class="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-hourglass-half text-white text-sm"></i>
+                                </div>
+                                <span class="text-gray-800">Evaluasi Kinerja Pemerintah Desa</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                                <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-users text-white text-sm"></i>
+                                </div>
+                                <span class="text-gray-800">Peningkatan Partisipasi Masyarakat</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-red-50 rounded-lg">
+                                <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-file-alt text-white text-sm"></i>
+                                </div>
+                                <span class="text-gray-800">Penyusunan Perdes Baru</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Berita Section -->
+        <div id="berita" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-8 text-gray-800">Berita & Informasi</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <article class="border rounded-lg overflow-hidden hover:shadow-lg transition duration-200">
+                        <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+                            <i class="fas fa-users text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center text-sm text-gray-500 mb-2">
+                                <i class="fas fa-calendar mr-2"></i>15 Januari 2024
+                                <i class="fas fa-user ml-4 mr-2"></i>Admin BPD
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Rapat Pleno BPD Bahas Program Kerja 2024</h3>
+                            <p class="text-gray-600 mb-4">BPD Desa Cikahuripan menggelar rapat pleno untuk membahas program kerja tahun 2024 dan evaluasi kegiatan tahun sebelumnya...</p>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                                Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="border rounded-lg overflow-hidden hover:shadow-lg transition duration-200">
+                        <div class="h-48 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center">
+                            <i class="fas fa-file-alt text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center text-sm text-gray-500 mb-2">
+                                <i class="fas fa-calendar mr-2"></i>12 Januari 2024
+                                <i class="fas fa-user ml-4 mr-2"></i>Admin BPD
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Penyusunan Perdes APBDes 2024 Dimulai</h3>
+                            <p class="text-gray-600 mb-4">Proses penyusunan Peraturan Desa tentang Anggaran Pendapatan dan Belanja Desa tahun 2024 telah dimulai dengan melibatkan seluruh stakeholder...</p>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                                Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="border rounded-lg overflow-hidden hover:shadow-lg transition duration-200">
+                        <div class="h-48 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center">
+                            <i class="fas fa-handshake text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center text-sm text-gray-500 mb-2">
+                                <i class="fas fa-calendar mr-2"></i>10 Januari 2024
+                                <i class="fas fa-user ml-4 mr-2"></i>Admin BPD
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Musyawarah Desa Sukses Digelar</h3>
+                            <p class="text-gray-600 mb-4">Musyawarah Desa yang dihadiri oleh seluruh elemen masyarakat berhasil menyepakati berbagai program pembangunan untuk tahun 2024...</p>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                                Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="border rounded-lg overflow-hidden hover:shadow-lg transition duration-200">
+                        <div class="h-48 bg-gradient-to-r from-orange-400 to-orange-600 flex items-center justify-center">
+                            <i class="fas fa-bullhorn text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center text-sm text-gray-500 mb-2">
+                                <i class="fas fa-calendar mr-2"></i>8 Januari 2024
+                                <i class="fas fa-user ml-4 mr-2"></i>Admin BPD
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Sosialisasi Perdes Pengelolaan Sampah</h3>
+                            <p class="text-gray-600 mb-4">BPD menggelar sosialisasi Peraturan Desa tentang Pengelolaan Sampah kepada masyarakat di berbagai RT/RW...</p>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">
+                                Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- Peraturan Desa Section -->
+        <div id="peraturan" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-8 text-gray-800">Peraturan Desa</h2>
+                
+                <div class="space-y-4">
+                    <div class="border rounded-lg p-6 hover:shadow-md transition duration-200">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">Perdes No. 1 Tahun 2024</h3>
+                                <h4 class="text-blue-600 font-medium mb-3">Anggaran Pendapatan dan Belanja Desa Tahun 2024</h4>
+                                <p class="text-gray-600 text-sm mb-3">Peraturan Desa tentang penetapan APBDes tahun anggaran 2024 yang mencakup seluruh pendapatan dan belanja desa.</p>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-calendar mr-1"></i>Ditetapkan: 15 Januari 2024
+                                    <i class="fas fa-user ml-4 mr-1"></i>Status: Berlaku
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-200 text-sm">
+                                    <i class="fas fa-download mr-1"></i>Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-lg p-6 hover:shadow-md transition duration-200">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">Perdes No. 8 Tahun 2023</h3>
+                                <h4 class="text-blue-600 font-medium mb-3">Pengelolaan Sampah Desa</h4>
+                                <p class="text-gray-600 text-sm mb-3">Peraturan Desa tentang pengelolaan sampah rumah tangga dan sampah sejenis sampah rumah tangga.</p>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-calendar mr-1"></i>Ditetapkan: 20 Desember 2023
+                                    <i class="fas fa-user ml-4 mr-1"></i>Status: Berlaku
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-200 text-sm">
+                                    <i class="fas fa-download mr-1"></i>Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-lg p-6 hover:shadow-md transition duration-200">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">Perdes No. 7 Tahun 2023</h3>
+                                <h4 class="text-blue-600 font-medium mb-3">Pembentukan BUMDes</h4>
+                                <p class="text-gray-600 text-sm mb-3">Peraturan Desa tentang pembentukan dan pengelolaan Badan Usaha Milik Desa (BUMDes).</p>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-calendar mr-1"></i>Ditetapkan: 15 November 2023
+                                    <i class="fas fa-user ml-4 mr-1"></i>Status: Berlaku
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-200 text-sm">
+                                    <i class="fas fa-download mr-1"></i>Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-lg p-6 hover:shadow-md transition duration-200">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">Perdes No. 6 Tahun 2023</h3>
+                                <h4 class="text-blue-600 font-medium mb-3">Organisasi dan Tata Kerja Pemerintah Desa</h4>
+                                <p class="text-gray-600 text-sm mb-3">Peraturan Desa tentang susunan organisasi dan tata kerja pemerintah desa.</p>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-calendar mr-1"></i>Ditetapkan: 10 Oktober 2023
+                                    <i class="fas fa-user ml-4 mr-1"></i>Status: Berlaku
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-200 text-sm">
+                                    <i class="fas fa-download mr-1"></i>Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontak Section -->
+        <div id="kontak" class="section hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Hubungi Kami</h2>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Alamat</h4>
+                                <p class="text-gray-600">Jl. Raya Cikahuripan No. 123<br>Kec. Klapanunggal, Kab. Bogor<br>Jawa Barat 16710</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Telepon</h4>
+                                <p class="text-gray-600">(021) 1234-5678</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Email</h4>
+                                <p class="text-gray-600">bpd@cikahuripan.desa.id</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Jam Pelayanan</h4>
+                                <p class="text-gray-600">Senin - Jumat: 08:00 - 16:00 WIB<br>Sabtu: 08:00 - 12:00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-6 text-gray-800">Kirim Pesan</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                            <input type="text" placeholder="Masukkan nama lengkap" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" placeholder="Masukkan email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">No. HP</label>
+                            <input type="tel" placeholder="Masukkan nomor HP" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Subjek</label>
+                            <input type="text" placeholder="Masukkan subjek pesan" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Pesan</label>
+                            <textarea rows="4" placeholder="Tulis pesan Anda..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-200">
+                            <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+                        </button>
+                    </form>
+                    <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
+                        <p class="text-sm text-yellow-800">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            <strong>Demo:</strong> Form ini hanya untuk demonstrasi dan tidak akan mengirim pesan sesungguhnya.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <div class="flex justify-center space-x-4 mb-4">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Login Admin</h2>
+                <p class="text-gray-600">BPD Desa Cikahuripan</p>
+            </div>
+            <form onsubmit="adminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="adminUsername" placeholder="Masukkan username" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="adminPassword" placeholder="Masukkan password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-200">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </button>
+                <button type="button" onclick="closeLogin()" class="w-full bg-gray-300 text-gray-700 py-2 rounded-md hover:bg-gray-400 transition duration-200">
+                    Kembali ke Website
+                </button>
+            </form>
+            <div class="mt-4 text-sm text-gray-600">
+                <p><strong>Demo Akun:</strong></p>
+                <p>Username: admin | Password: admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">BPD</h3>
+                            <p class="text-sm text-blue-100">Desa Cikahuripan</p>
+                        </div>
+                    </div>
+                    <p class="text-blue-100 text-sm">Melayani masyarakat dengan transparansi dan akuntabilitas untuk pembangunan desa yang berkelanjutan.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Menu Utama</h3>
+                    <ul class="space-y-2 text-blue-100 text-sm">
+                        <li><a href="#" onclick="showSection('beranda')" class="hover:text-white">Beranda</a></li>
+                        <li><a href="#" onclick="showSection('profil')" class="hover:text-white">Profil BPD</a></li>
+                        <li><a href="#" onclick="showSection('anggota')" class="hover:text-white">Anggota</a></li>
+                        <li><a href="#" onclick="showSection('kegiatan')" class="hover:text-white">Kegiatan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Informasi</h3>
+                    <ul class="space-y-2 text-blue-100 text-sm">
+                        <li><a href="#" onclick="showSection('berita')" class="hover:text-white">Berita</a></li>
+                        <li><a href="#" onclick="showSection('peraturan')" class="hover:text-white">Peraturan Desa</a></li>
+                        <li><a href="#" onclick="showSection('kontak')" class="hover:text-white">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Kontak</h3>
+                    <div class="text-blue-100 text-sm space-y-2">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Jl. Raya Cikahuripan No. 123</p>
+                        <p><i class="fas fa-phone mr-2"></i>(021) 1234-5678</p>
+                        <p><i class="fas fa-envelope mr-2"></i>bpd@cikahuripan.desa.id</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-400 mt-8 pt-4 text-center">
+                <p class="text-blue-100 text-sm">&copy; 2024 BPD Desa Cikahuripan. Website Resmi Badan Permusyawaratan Desa.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Background slideshow functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % totalSlides;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Start slideshow
+        setInterval(nextSlide, 5000); // Change slide every 5 seconds
+
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            // Update navigation
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('active-menu');
+                btn.classList.add('text-gray-600');
+            });
+            
+            // Find and activate the clicked button
+            const activeButton = Array.from(navButtons).find(btn => 
+                btn.onclick.toString().includes(sectionName)
+            );
+            if (activeButton) {
+                activeButton.classList.add('active-menu');
+                activeButton.classList.remove('text-gray-600');
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('loginModal').classList.add('show');
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('show');
+        }
+
+        function adminLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                alert('Login berhasil! Anda akan diarahkan ke panel admin.');
+                closeLogin();
+                // Here you could redirect to admin panel or show admin interface
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+
+        // Initialize - show beranda by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('beranda');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'976b1832313b561c',t:'MTc1NjQ2MDUwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
